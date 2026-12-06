@@ -5,6 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mis XV Años</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -170,10 +175,10 @@
         }
 
         .nombre {
-            font-size: clamp(55px, 12vw, 85px);
+            font-family: 'Allura', cursive;
+            font-size: 100px;
             font-weight: normal;
             color: #f5dfb0;
-            margin-bottom: 20px;
         }
 
         .mensaje {
@@ -767,8 +772,9 @@
 
 .final-fotografia {
     display: block;
-    width: 230px;
-    height: 320px;
+    width: 340px;
+    max-width: 90%;
+    height: 470px;
     object-fit: cover;
     object-position: center;
     border: 5px solid #d5b68b;
@@ -787,9 +793,14 @@
 }
 
 .final-nombre {
-    font-family: Georgia, serif;
-    font-size: 38px;
-    color: #e5c69a;
+     font-family: 'Cinzel', serif;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 7px;
+    text-transform: uppercase;
+    color: #C0C7D1;
+    text-align: center;
+    margin-top: 15px;
     margin-bottom: 35px;
 }
 
@@ -821,7 +832,7 @@
 
 @media (max-width: 600px) {
     .final {
-        padding: 85px 20px;
+        padding: 85px 15px;
     }
 
     .final-titulo {
@@ -833,8 +844,11 @@
     }
 
     .final-fotografia {
-        width: 200px;
-        height: 265px;
+        width: 90%;
+        max-width: 380px;
+        height: 500px;
+        object-fit: cover;
+        margin: 0 auto 40px;
     }
 }
 
@@ -1333,6 +1347,13 @@ body {
     opacity: 1;
 }
 
+.simbolo-cruz {
+    font-size: 32px;
+    vertical-align: middle;
+    color: #8795A8;
+    margin-left: 1px;
+}
+
 
     </style>
 </head>
@@ -1390,9 +1411,7 @@ body {
             <h1 class="nombre">Itzayanna</h1>
 
             <p class="mensaje">
-                Hay momentos en la vida que merecen
-                ser celebrados de una manera especial.
-                Me encantaría compartir este día contigo.
+                Un sueño, una ilusión y una noche que quedará para siempre en mi corazón. Me hará muy feliz contar con tu presencia en este día tan especial.
             </p>
 
             <div class="fecha">
@@ -1416,15 +1435,14 @@ body {
 
         <div class="detalle">✧ ❀ ✧</div>
 
-        <p class="etiqueta">MIS MOMENTOS ESPECIALES</p>
+        <p class="etiqueta">UN MOMENTO PARA RECORDAR</p>
 
         <h2 class="galeria-titulo">
-            Un poco de mí
+            Una mirada, mil emociones
         </h2>
 
         <p class="galeria-descripcion">
-            Cada fotografía guarda un recuerdo,
-            una sonrisa y un momento especial.
+           Con mucha ilusión y alegría, comparto contigo algunos instantes de esta etapa tan especial, que pronto se convertirá en una noche inolvidable.
         </p>
 
         <!-- FOTOGRAFÍA PRINCIPAL -->
@@ -1438,8 +1456,7 @@ body {
 >
 
         <p class="frase-galeria">
-            "Los sueños se hacen realidad
-            cuando los compartimos con quienes amamos."
+            "Hoy, cada sonrisa refleja la emoción de un sueño que está por hacerse realidad. Una noche especial se acerca y mi corazón se llena de ilusión."
         </p>
 
         <!-- DOS FOTOGRAFÍAS SECUNDARIAS -->
@@ -1469,9 +1486,7 @@ body {
         </div>
 
         <p class="mensaje">
-            Una nueva etapa comienza,
-            llena de ilusiones, sueños
-            y momentos inolvidables.
+            Cada detalle, cada sonrisa y cada instante forman parte de la ilusión con la que espero celebrar mis XV años. ¡Qué alegría poder compartirlo contigo!
         </p>
 
     </div>
@@ -1515,11 +1530,16 @@ body {
              <div class="familia-separador"></div>
 
             <p class="familia-etiqueta">
-                Mi Abuelita
+                Mis Abuelos
             </p>
 
             <p class="familia-nombres">
                 Silvia Monroy
+                <br>
+            </p>
+
+            <p class="familia-nombres">
+                Francisco Valenzuela <span class="simbolo-cruz">†</span>
                 <br>
             </p>
 
@@ -1618,7 +1638,7 @@ body {
 
         <p class="itinerario-descripcion">
             Cada momento será parte de un recuerdo
-            que llevaremos siempre en el corazón.
+            que llevaré siempre en el corazón.
         </p>
 
     </div>
@@ -1713,11 +1733,6 @@ body {
                 Cuenta regresiva
             </h2>
 
-            <p class="mensaje">
-                Cada segundo nos acerca a una noche
-                que quedará guardada en nuestros corazones.
-            </p>
-
             <div class="contador">
 
                 <div class="unidad">
@@ -1758,7 +1773,7 @@ body {
         </div>
 
         <p class="final-subtitulo">
-            Un día para recordar
+            UN DÍA QUE LLEVARÉ EN MI CORAZÓN
         </p>
 
         <h2 class="final-titulo">
@@ -1766,10 +1781,7 @@ body {
         </h2>
 
         <p class="final-frase">
-            Los momentos más especiales de la vida
-            se convierten en recuerdos inolvidables
-            cuando los compartimos con las personas
-            que queremos.
+           La ilusión de celebrar mis XV años se hace aún más especial al saber que estarás conmigo. Gracias por formar parte de este momento tan esperado y por acompañarme en una noche que recordaré con mucho cariño.
         </p>
 
         <img
