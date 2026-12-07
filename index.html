@@ -1354,6 +1354,60 @@ body {
     margin-left: 1px;
 }
 
+/* =================================
+   CONTROL DE MÚSICA DE FONDO
+================================= */
+
+.boton-musica {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 20;
+
+    width: 52px;
+    height: 52px;
+
+    border-radius: 50%;
+    border: 1px solid #C0C7D1;
+
+    background: linear-gradient(
+        145deg,
+        #294766,
+        #0B1F3A
+    );
+
+    color: #E5E7EB;
+    font-size: 25px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.35);
+
+    transition: transform 0.3s ease,
+                background 0.3s ease;
+}
+
+.boton-musica:hover {
+    transform: scale(1.1);
+    background: #294766;
+}
+
+.boton-musica[hidden] {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .boton-musica {
+        width: 48px;
+        height: 48px;
+        right: 16px;
+        bottom: 16px;
+    }
+}
 
     </style>
 </head>
@@ -1361,6 +1415,24 @@ body {
 
 
 <body>
+
+<!-- MÚSICA DE FONDO -->
+
+<audio
+    id="musicaFondo"
+    src="musica-xv-itzayanna.mp3"
+    preload="none"
+    loop>
+</audio>
+
+<button
+    id="botonMusica"
+    class="boton-musica"
+    aria-label="Pausar música"
+    title="Pausar o reproducir música"
+    hidden>
+    ♫
+</button>
 
     <!-- SOBRE INICIAL -->
 
@@ -1813,11 +1885,88 @@ body {
 
     <script>
 
-        // ABRIR SOBRE
+       // =================================
+// APERTURA DEL SOBRE Y MÚSICA
+// =================================
 
-        const boton = document.getElementById("botonAbrir");
-        const sobre = document.getElementById("sobre");
-        const inicio = document.getElementById("inicio");
+const boton = document.getElementById("botonAbrir");
+const sobre = document.getElementById("sobre");
+const inicio = document.getElementById("inicio");
+
+const musica = document.getElementById("musicaFondo");
+const botonMusica = document.getElementById("botonMusica");
+
+
+// ACTUALIZAR BOTÓN DE MÚSICA
+
+function actualizarBotonMusica() {
+
+    if (musica.paused) {
+
+        botonMusica.textContent = "♫";
+        botonMusica.setAttribute("aria-label", "Reproducir música");
+
+    } else {
+
+        botonMusica.textContent = "Ⅱ";
+        botonMusica.setAttribute("aria-label", "Pausar música");
+
+    }
+
+}
+
+
+// ABRIR INVITACIÓN
+
+boton.addEventListener("click", function() {
+
+    sobre.classList.add("abierto");
+
+    boton.disabled = true;
+    boton.textContent = "ABRIENDO...";
+
+    // Mostrar el control de música
+    botonMusica.hidden = false;
+
+    // Iniciar reproducción
+    musica.play()
+        .then(function() {
+            actualizarBotonMusica();
+        })
+        .catch(function(error) {
+            console.log("No se pudo iniciar la música:", error);
+            actualizarBotonMusica();
+        });
+
+    setTimeout(function() {
+        inicio.classList.add("oculto");
+    }, 1200);
+
+});
+
+
+// PAUSAR O REANUDAR MÚSICA
+
+botonMusica.addEventListener("click", function() {
+
+    if (musica.paused) {
+
+        musica.play()
+            .then(function() {
+                actualizarBotonMusica();
+            })
+            .catch(function(error) {
+                console.log("No se pudo reproducir la música:", error);
+            });
+
+    } else {
+
+        musica.pause();
+        actualizarBotonMusica();
+
+    }
+
+});
 
         boton.addEventListener("click", function() {
 
